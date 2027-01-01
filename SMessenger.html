@@ -1517,6 +1517,42 @@ html.im #log .mine .msg .time svg,html.im #log .mine .msg .time .ic{color:#cfe4f
 #auth #imOr{display:flex;align-items:center;gap:14px;margin:22px 0 14px;color:#8da0be;font-size:15px;letter-spacing:1.5px}
 #auth #imOr::before,#auth #imOr::after{content:'';flex:1;height:1px;background:rgba(140,165,210,.3)}
 #auth #imAlt{display:block;margin:0 auto;background:none;border:0;color:#8fc0ff;font-size:19px;box-shadow:none;width:auto}
+/* b82: один стиль — обычный вид + нижняя панель Nexus */
+html.nb{--nxbd:rgba(255,255,255,.08)}
+html.nb .bnav{border:0;margin:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 70%,transparent);align-items:flex-end}
+html.nb .bnav::before{content:'';position:absolute;left:10px;right:10px;top:4px;bottom:calc(4px + env(safe-area-inset-bottom));border-radius:26px;background:rgba(18,18,30,.92);border:1px solid var(--nxbd);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);z-index:0}
+html.nb #bnPill{display:none}
+html.nb .bnav button{z-index:1;background:transparent!important;color:var(--muted);padding:9px 2px 7px}
+html.nb .bnav button::before{display:none}
+html.nb .bnav button.on{color:#b69cff}
+html.nb #tabChats{order:1}html.nb #tabCalls{order:2}html.nb #nxPlus{order:3}html.nb #tabContacts{order:4}html.nb #btnSet{order:5}
+html.nb #nxPlus{flex:0 0 64px!important;height:64px;margin-top:-26px;border-radius:50%!important;background:linear-gradient(135deg,#9d6cff,#6d4ae0)!important;color:#fff!important;box-shadow:0 8px 26px rgba(139,92,246,.55),0 0 0 5px var(--bg);padding:0!important;align-items:center;justify-content:center}
+html.nb #nxPlus .ic{width:28px;height:28px}
+html:not(.nb) #nxPlus{display:none}
+html.nb #btnNew{display:none}
+html.nb #navSearch{display:none!important}
+html.nb #list{padding-bottom:110px}
+html.nb .side>.bnav{position:absolute;left:0;right:0;bottom:0;border-radius:0;box-shadow:none;border:0}
+#nxInd{display:none}
+html.nb #nxInd{display:block;position:absolute;left:0;top:10px;bottom:calc(10px + env(safe-area-inset-bottom));width:0;border-radius:20px;background:linear-gradient(135deg,rgba(157,108,255,.34),rgba(109,74,224,.2));box-shadow:inset 0 0 0 1px rgba(157,108,255,.4),0 0 18px rgba(139,92,246,.35);z-index:0;pointer-events:none;opacity:0;will-change:transform,width,opacity}
+/* одна кнопка микрофон/камера */
+html.nb #btnCirc{display:none!important}
+html.nb #btnMic svg{transition:transform .2s cubic-bezier(.4,0,.6,1),opacity .2s}
+html.nb #btnMic.swp svg{transform:scale(.15) rotate(-90deg);opacity:0}
+html.nb #btnMic.v{box-shadow:0 0 14px rgba(10,132,255,.4)}
+/* чат не ездит вбок, без лагов при сворачивании */
+html.nb #log{overflow-x:hidden}
+html.nb .main:not(.dragging){transition:transform .55s cubic-bezier(.32,.72,0,1)}
+html.nb .side:not(.dragging){transition:transform .55s cubic-bezier(.32,.72,0,1)}
+html.nb .main.dragging,html.nb .side.dragging{transition:none!important}
+/* плавные сообщения */
+html.nb .row-m.pop-out{transform-origin:right bottom;animation:imOut .9s cubic-bezier(.34,1.3,.5,1) both}
+html.nb .row-m.pop-in{transform-origin:left bottom;animation:imIn .85s cubic-bezier(.34,1.3,.5,1) both}
+/* снежинки */
+html.nb #hsnow i{position:absolute!important;top:-60px;opacity:1!important;filter:none!important;border-radius:0!important;background:none!important;width:var(--s)!important;height:var(--s)!important;will-change:transform}
+html.nb #hsnow i.f.f{background:var(--imf) center/contain no-repeat!important;opacity:var(--o)!important;animation:hsn calc(var(--d)*1.5) linear var(--dl) infinite,fspin calc(var(--r)*1.5) linear var(--dl) infinite!important}
+html.nb #hsnow i.b.b{border-radius:50%!important;background:radial-gradient(circle,rgba(210,220,255,.95),rgba(170,185,255,.35) 55%,transparent 72%)!important;opacity:var(--o)!important;animation:hsn calc(var(--d)*1.5) linear var(--dl) infinite!important}
+html.nb:not([data-eff=dark]) #hsnow i.b.b{background:radial-gradient(circle,rgba(110,140,230,.55),rgba(130,160,240,.2) 55%,transparent 72%)!important}
 </style>
 </head>
 <body>
@@ -17375,9 +17411,9 @@ if ($('setDlg')) { new MutationObserver(() => { if (!$('setDlg').classList.conta
 Object.assign(TR.e, { 'Лес': 'Forest', 'Ночь': 'Night', 'Океан': 'Ocean' });
 
 /* b72: Nexus */
-const nxOn = () => document.documentElement.classList.contains('nx');
+const nxOn = () => false;
 const setNx = v => { gLS.set('nxui', v ? 1 : 0); document.documentElement.classList.toggle('nx', !!v); paintNxBtn(); if (window.fitSide) fitSide(); setTimeout(() => window.__nxPlace && window.__nxPlace(true), 30); };
-document.documentElement.classList.toggle('nx', gLS.get('nxui', 1) !== 0);
+document.documentElement.classList.remove('nx','ny','im'); document.documentElement.classList.add('nb');
 { const nav = document.querySelector('.bnav'); if (nav && !$('nxPlus')) { const b = h('button', { id: 'nxPlus', type: 'button', title: 'Новый чат' }, ico('plus')); b.onclick = e => { e.stopPropagation(); window.__nxA = b; try { $('btnNew').onclick(); } finally { setTimeout(() => { window.__nxA = null; }, 0); } }; nav.append(b); } }
 { const _pm = popMenu; popMenu = function (a, ...r) { return _pm(window.__nxA && a === $('btnNew') ? window.__nxA : a, ...r); }; }
 { const _f = window.fitSide; if (_f) window.fitSide = function () { _f(); const sd = document.querySelector('.side'), ls = $('lsearch'); if (!nxOn() || sd.classList.contains('set') || getComputedStyle(ls).display === 'none') return; const hh = parseFloat(sd.style.getPropertyValue('--hh')) || 0; sd.style.setProperty('--st', (hh + ls.offsetHeight + 8) + 'px'); }; }
@@ -17391,7 +17427,7 @@ document.documentElement.classList.toggle('nx', gLS.get('nxui', 1) !== 0);
   const set = (x, w, o, tr) => { ind.style.transition = tr || 'none'; ind.style.width = w + 'px'; ind.style.transform = 'translateX(' + x + 'px)'; ind.style.opacity = o; };
   const EA = 'transform .34s cubic-bezier(.34,1.25,.5,1),width .34s cubic-bezier(.34,1.25,.5,1),opacity .2s';
   window.__nxPlace = function (force) {
-    if (!nxOn()) return; const b = nav.querySelector('button.on:not(#nxPlus)'); if (!b || !b.offsetWidth) { ind.style.opacity = 0; return; }
+    if (!document.documentElement.classList.contains('nb')) return; const b = nav.querySelector('button.on:not(#nxPlus)'); if (!b || !b.offsetWidth) { ind.style.opacity = 0; return; }
     const g = geo(b), s = sideOf(b); let my = busy;
     if (first || force || !cur) { if (lock) return; set(g.x, g.w, 1); first = false; cur = b; side = s; return; }
     if (b === cur) { if (!lock) set(g.x, g.w, 1, EA); return; }
@@ -17452,7 +17488,7 @@ ICONS.dots3 = '<circle cx="12" cy="5" r="1.4" fill="currentColor"/><circle cx="1
   const d = h('div', { id: 'nyDeco' }); const RED = ['#ff6b6b', '#a3141f'], GOLD = ['#ffe27a', '#c58a14'], BLUE = ['#8cc8ff', '#1d5fb0'];
   d.innerHTML = bough(190, 240, [[14, RED, 11], [30, GOLD, 10], [46, BLUE, 9], [60, RED, 8]]).replace('<svg ', '<svg class="r1" ') + bough(170, 220, [[18, GOLD, 10], [40, RED, 10]]).replace('<svg ', '<svg class="r2" ') + bough(160, 210, [[16, BLUE, 10], [38, GOLD, 9]], 1).replace('<svg ', '<svg class="l1" ');
   main.insertBefore(d, $('log'));
-  const ny = () => gLS.get('nyui', 1) !== 0; document.documentElement.classList.toggle('ny', ny());
+  const ny = () => false; document.documentElement.classList.toggle('ny', ny());
   window.setNy = v => { gLS.set('nyui', v ? 1 : 0); document.documentElement.classList.toggle('ny', !!v); const s = $('setNySub'); if (s) s.textContent = v ? 'Включён: снег на пузырях, сосульки, ёлка' : 'Выключен'; };
   const base = $('setNx') || $('setWall');
   if (base && !$('setNy')) { const c = base.cloneNode(true); c.id = 'setNy'; c.querySelector('.ct').replaceChildren('Новогодний чат', h('small', { id: 'setNySub', text: '' })); c.onclick = () => setNy(!ny()); base.after(c); setNy(ny()); }
@@ -17461,7 +17497,7 @@ ICONS.dots3 = '<circle cx="12" cy="5" r="1.4" fill="currentColor"/><circle cx="1
 /* b77: одна кнопка микрофон/камера и чат за пальцем */
 (function () {
   const mic = $('btnMic'), circ = $('btnCirc'); if (!mic || !circ || mic.__b77) return; mic.__b77 = 1;
-  const origMic = mic.onclick, nxOn2 = () => document.documentElement.classList.contains('nx') || document.documentElement.classList.contains('im');
+  const origMic = mic.onclick, nxOn2 = () => document.documentElement.classList.contains('nb');
   let mode = LS.get('rmode', 'a'), tm = 0, fired = false, sx = 0, sy = 0;
   const paint = () => { mic.replaceChildren(ico(mode === 'v' ? 'cam1' : 'mic')); mic.classList.toggle('v', mode === 'v'); mic.title = mode === 'v' ? 'Видеокружок: нажмите — сменить, удерживайте — записать' : 'Голосовое: нажмите — сменить, удерживайте — записать'; };
   const swap = () => { mic.classList.add('swp'); setTimeout(() => { mode = mode === 'v' ? 'a' : 'v'; LS.set('rmode', mode); paint(); mic.classList.remove('swp'); }, 150); };
@@ -17506,7 +17542,7 @@ ICONS.dots3 = '<circle cx="12" cy="5" r="1.4" fill="currentColor"/><circle cx="1
 
 /* b79: стиль iMessage */
 (function () {
-  const R = document.documentElement, on = () => gLS.get('imui', 1) !== 0;
+  const R = document.documentElement, on = () => false;
   const plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
   const att = $('btnAttach'); const clip = att ? att.innerHTML : '';
   /* кристаллические снежинки: лучи с боковыми веточками и вилками на концах */
@@ -17577,6 +17613,9 @@ ICONS.dots3 = '<circle cx="12" cy="5" r="1.4" fill="currentColor"/><circle cx="1
     requestAnimationFrame(() => requestAnimationFrame(() => { orb.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + sc + ')'; if (fade) orb.style.opacity = 0; }));
   }).observe(sp, { attributes: true, attributeFilter: ['class'] });
 })();
+
+/* b82: один стиль */
+(function(){ ['setNx','setNy','setIm'].forEach(id => { const c = $(id); if (c) c.remove(); }); })();
 
 /* b50: быстрая реакция */
 const RX_ALL = ["❤️", "👍", "👎", "😂", "😮", "😢", "🙏", "🔥", "🎉", "😍", "🥰", "😘", "🤗", "😎", "🤔", "😡", "🤯", "😱", "🥳", "😭", "🤣", "😅", "😴", "🙄", "👏", "🙌", "💪", "👌", "✌️", "🤝", "👀", "💯", "✅", "❌", "⭐", "💔", "💩", "🤡", "🥺", "😇", "😉", "😋", "🤩", "🫶", "🫡", "☕", "🍕", "🎂", "🌹", "☀️"];
