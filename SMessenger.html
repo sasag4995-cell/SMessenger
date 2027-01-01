@@ -17542,7 +17542,7 @@ ICONS.dots3 = '<circle cx="12" cy="5" r="1.4" fill="currentColor"/><circle cx="1
 
 /* b79: стиль iMessage */
 (function () {
-  const R = document.documentElement, on = () => false;
+  const R = document.documentElement, on = () => gLS.get('imui', 1) !== 0;
   const plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
   const att = $('btnAttach'); const clip = att ? att.innerHTML : '';
   /* кристаллические снежинки: лучи с боковыми веточками и вилками на концах */
@@ -17615,7 +17615,7 @@ ICONS.dots3 = '<circle cx="12" cy="5" r="1.4" fill="currentColor"/><circle cx="1
 })();
 
 /* b82: один стиль */
-(function(){ ['setNx','setNy','setIm'].forEach(id => { const c = $(id); if (c) c.remove(); }); })();
+(function(){ ['setNx','setNy'].forEach(id => { const c = $(id); if (c) c.remove(); }); })();
 
 /* b50: быстрая реакция */
 const RX_ALL = ["❤️", "👍", "👎", "😂", "😮", "😢", "🙏", "🔥", "🎉", "😍", "🥰", "😘", "🤗", "😎", "🤔", "😡", "🤯", "😱", "🥳", "😭", "🤣", "😅", "😴", "🙄", "👏", "🙌", "💪", "👌", "✌️", "🤝", "👀", "💯", "✅", "❌", "⭐", "💔", "💩", "🤡", "🥺", "😇", "😉", "😋", "🤩", "🫶", "🫡", "☕", "🍕", "🎂", "🌹", "☀️"];
